@@ -634,6 +634,13 @@ type_to_annot_function = list(
   "numeric" = anno_numeric
 )
 
+# Colours of a discrete annotation matched by name. NULL if `palette` does not
+# name all categories, so that colours are then assigned by position.
+get_named_colors = function(palette, values){
+  categories = if (is.factor(values)) levels(values) else as.character(unique(values))
+  if (all(categories %in% names(palette))) palette[categories]
+}
+
 get_top_left_annotation = function(.data_, .column, .row, .abundance, annotation, palette_annotation, type, x_y_annot_cols, size, ...){
   
   # Comply with CRAN NOTES 
@@ -773,7 +780,10 @@ get_top_left_annotation = function(.data_, .column, .row, .abundance, annotation
 				
 				# If it is a list of colors
 				else
-				    if (is(.x, "factor")) {
+				    if (!is.null(named <- get_named_colors(palette_annotation$discrete[[.y]], .x))) {
+				      named
+
+				    } else if (is(.x, "factor")) {
 				      palette_annotation$discrete[[.y]] |> _[seq_len(length(levels(.x)))] %>% set_names(levels(.x))
 
 				    } else {

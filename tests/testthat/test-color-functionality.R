@@ -191,3 +191,22 @@ test_that("color and size columns work together for text", {
   
   vdiffr::expect_doppelganger("color_size_columns_text", p)
 })
+
+test_that("a named annotation palette is matched to the categories by name", {
+  data <- tidyr::expand_grid(sample = paste0("s", 1:3), gene = paste0("g", 1:3))
+  data$value <- seq_len(nrow(data))
+  # Order of appearance differs from the order of the names
+  data$type <- rep(c("b", "a", "c"), each = 3)
+  data$type_factor <- factor(data$type, levels = c("c", "b", "a"))
+  palette <- c(a = "#FF0000", unused = "#000000", b = "#00FF00", c = "#0000FF")
+
+  for (column in c("type", "type_factor")) {
+    heatmap_annotated <- heatmap(data, gene, sample, value) |>
+      annotation_tile(!!rlang::sym(column), palette = palette)
+    mapping <- as_ComplexHeatmap(heatmap_annotated)@top_annotation@anno_list[[column]]@color_mapping
+    expect_equal(
+      substr(mapping@colors[c("a", "b", "c")], 1, 7),
+      palette[c("a", "b", "c")]
+    )
+  }
+})

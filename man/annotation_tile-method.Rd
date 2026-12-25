@@ -18,7 +18,9 @@ annotation_tile(.data, .column, palette = NULL, size = NULL, ...)
 
 \item{.column}{Vector of quotes}
 
-\item{palette}{A character vector of colors, or a function such as colorRamp2 (see examples).}
+\item{palette}{A character vector of colors, or a function such as colorRamp2 (see examples).
+For a discrete column, a vector with names for all categories assigns
+the colors by name.}
 
 \item{size}{A grid::unit object, e.g. unit(2, "cm"). This is the height or width of the annotation depending on the orientation.}
 

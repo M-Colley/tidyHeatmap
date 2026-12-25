@@ -1,6 +1,11 @@
 \name{NEWS}
 \title{News for Package \pkg{tidyHeatmap}}
 
+\section{Changes in version 1.13.6}{
+	\itemize{
+		\item The \code{palette} of a discrete annotation, such as in \code{annotation_tile()}, is now matched to the categories by name if it has names for all of them (see GitHub issue #161). Previously, names were ignored.
+	}}
+
 \section{Changes in version 1.13.5}{
 	\itemize{
 		\item Fixed annotations and column groups being assigned to the wrong columns when \code{.column} is a character vector with mixed-case names (see GitHub issue #169). Without clustering, character columns may now appear in a different order, with capital letters before lowercase.

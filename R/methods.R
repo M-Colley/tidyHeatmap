@@ -369,6 +369,8 @@ setMethod("heatmap", "tbl_df", heatmap_)
 #' @param .data a `InputHeatmap` object created calling `tidyHeatmap::heatmap()`
 #' @param .column Vector of quotes
 #' @param palette A character vector of colors, or a function such as colorRamp2 (see examples).
+#'   For a discrete column, a vector with names for all categories assigns
+#'   the colors by name.
 #' @param size A grid::unit object, e.g. unit(2, "cm"). This is the height or width of the annotation depending on the orientation.
 #' @param ... The arguments that will be passed to 
 #'   \code{\link[ComplexHeatmap:anno_block]{anno_block}} and 
